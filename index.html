@@ -284,8 +284,8 @@ dialog::backdrop{background:rgba(1,19,31,.8);backdrop-filter:blur(5px)}
       <p>Each project is shaped around the brand's content, with reusable layouts, clear hierarchy and a rhythm that holds across the whole grid.</p>
     </div>
     <div class="stats reveal">
-      <div><b>9</b><span>Case studies</span></div>
-      <div><b>9</b><span>Brands</span></div>
+      <div><b>10</b><span>Case studies</span></div>
+      <div><b>10</b><span>Brands</span></div>
       <div><b>3</b><span>Languages</span></div>
     </div>
   </div>
@@ -295,7 +295,7 @@ dialog::backdrop{background:rgba(1,19,31,.8);backdrop-filter:blur(5px)}
   <div class="wrap">
     <div class="head">
       <span class="label">Selected work</span>
-      <h2>Nine projects, <em>nine brands.</em></h2>
+      <h2>Ten projects, <em>ten brands.</em></h2>
       <p>Select any project to open its full case study.</p>
     </div>
     <div class="stack" id="grid"></div>
@@ -415,7 +415,8 @@ const projects=[
  {t:"Snow White Body Toner",c:"Skincare",f:"Instagram carousel",p:9,d:"Calm, clean and confident visuals for a body care product."},
  {t:"Quiet Luxury Feed",c:"Editorial Personal Brand",f:"Carousel and grid system",p:9,d:"A warm editorial carousel system on branding, rest and intention."},
  {t:"Strategic Content",c:"Marketing Personal Brand",f:"Carousel and grid system",p:10,d:"A dark editorial feed that turns marketing advice into authority."},
- {t:"Cif Editorial Carousel",c:"Brand Campaign",f:"Five slide carousel",p:13,d:"A premium five-slide carousel system built on Cif green, editorial type and lifestyle photography."}
+ {t:"Cif Editorial Carousel",c:"Brand Campaign",f:"Five slide carousel",p:13,d:"A premium five slide carousel system built on Cif green, editorial type and lifestyle photography."},
+ {t:"White Label Coaching Guides",c:"Coaching and Leadership Education",f:"14 PDF guides",p:11,d:"A deep violet and gold white label system that turns 14 coaching guides into one polished series any practitioner can brand."}
 ];
 const esc=s=>s.replace(/&/g,'&amp;');
 const grid=document.getElementById('grid');
@@ -424,7 +425,7 @@ projects.forEach((p,i)=>{
   b.className='pj';b.type='button';b.style.setProperty('--i',i);b.setAttribute('aria-label','Open case study: '+p.t);
   b.innerHTML=`<div class="pj-media"><img loading="lazy" src="assets/mockups/project-${n}.jpg" alt="${esc(p.t)} mockup"></div>
   <div class="pj-body">
-    <div class="pj-top"><span class="pj-n">${String(n).padStart(2,'0')} / 09</span><span class="pj-go">View case study <svg class="ic"><use href="#i-arrow"/></svg></span></div>
+    <div class="pj-top"><span class="pj-n">${String(n).padStart(2,'0')} / ${String(projects.length).padStart(2,'0')}</span><span class="pj-go">View case study <svg class="ic"><use href="#i-arrow"/></svg></span></div>
     <h3>${esc(p.t)}</h3><small>${p.c}</small>
     <p class="pj-d" style="margin-top:16px">${p.d}</p>
     <div class="tiles">
@@ -439,7 +440,7 @@ projects.forEach((p,i)=>{
 
 // mockup strip
 const track=document.getElementById('track');
-[...projects,...projects].forEach((p,i)=>{const im=new Image();im.src=`assets/mockups/project-${i%9+1}.jpg`;im.alt='';track.appendChild(im)});
+[...projects,...projects].forEach((p,i)=>{const im=new Image();im.src=`assets/mockups/project-${i%projects.length+1}.jpg`;im.alt='';track.appendChild(im)});
 
 // hero word
 const words=['calm','credible','consistent'],sw=document.getElementById('swap');
